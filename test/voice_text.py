@@ -16,7 +16,7 @@ async def main():
     s=open('index.html').read();i=s.rindex('render();\n}')
     open('test/v.html','w').write(s[:i]+'Object.assign(window,{LES,UNITS,sents,words,hash,sQ,sX,cardS,cheerS});\n'+s[i:])
     async with async_playwright() as p:
-        b=await p.chromium.launch();pg=await b.new_page();await pg.goto('file://test/v.html');d=await pg.evaluate(JS);await b.close()
+        b=await p.chromium.launch();pg=await b.new_page();await pg.goto('file:///home/claude/mathbowl/test/v.html');d=await pg.evaluate(JS);await b.close()
     open('src/bank.js','w').write('// seeds of the questions that have recordings, by lesson and question type (made by test/voice_text.py)\nconst BANK='+json.dumps(d['bank'],separators=(',',':'))+';\n')
     json.dump(d,open('test/voice_text.json','w'));print(d['n'],'sentences',d['chars'],'chars; variants',sum(len(x) for v in d['bank'].values() for x in v),'min per type',min(len(x) for v in d['bank'].values() for x in v));return d
 d=asyncio.run(main())

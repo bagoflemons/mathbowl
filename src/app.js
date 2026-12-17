@@ -199,7 +199,7 @@ function Result(){const r=view.r,q=r.Q;let h,s,act='';
 function Coach(){const acc=S.qa?Math.round(S.qc/S.qa*100):0;const weak=LES.filter(l=>ls(l.id).tries&&(ls(l.id).best||0)<100);
  return `<div class="w n_"><button class="back" data-act="home">${I.back}Home</button><section class="card lc"><h2>For grown-ups</h2><p>${S.qa} questions answered, ${acc}% right, on ${Object.keys(S.days).length} ${Object.keys(S.days).length===1?'day':'days'}.</p>
  ${weak.length?`<p><b>Worth another look:</b> ${weak.slice(0,6).map(l=>l.t).join(', ')}.</p>`:''}
- <p>Each quarter is three short lesson cards and six questions, about 10 minutes. A first-try answer gains 20 yards and a second try gains 10. Eighty yards passes. Each lesson has about 40 different questions, and repeats wait until the set runs out.</p>
+ <p>Each quarter is three short lesson cards and six questions, about 10 minutes. A first-try answer gains 20 yards and a second try gains 10. Eighty yards passes. Each lesson has about 30 different questions, and repeats wait until the set runs out.</p>
  <label class="ck"><input type="checkbox" id="s-read" data-set="read" ${S.read?'checked':''} >Read everything aloud</label>
  <label class="ck"><input type="checkbox" id="s-sound" data-set="sound" ${S.sound?'checked':''}>Sound effects</label>
  <label class="ck"><input type="checkbox" id="s-free" data-set="free" ${S.free?'checked':''}>Unlock every lesson and game</label>
